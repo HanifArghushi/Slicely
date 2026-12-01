@@ -1,0 +1,466 @@
+{
+  "restaurant_metadata": {
+    "name": "Slicely",
+    "currency": "EUR",
+    "global_options": ["special_instructions"],
+    "version": "1.0"
+  },
+  "shared_data": {
+    "pizza_sizes": {
+      "normal": { "id": "normal", "name": { "fi": "Normaali", "en": "Normal" }, "order": 1 },
+      "calzone": { "id": "calzone", "name": { "fi": "Calzone", "en": "Calzone" }, "order": 2 },
+      "pan": { "id": "pan", "name": { "fi": "Pannu", "en": "Pan" }, "order": 3 },
+      "family": { "id": "family", "name": { "fi": "Perhe", "en": "Family" }, "order": 4 }
+    },
+    "signature_pizza_sizes": {
+      "normal": { "id": "normal", "name": { "fi": "Normaali", "en": "Normal" }, "order": 1 },
+      "family": { "id": "family", "name": { "fi": "Perhe", "en": "Family" }, "order": 2 }
+    },
+    "drink_sizes": {
+      "small": { "id": "small", "name": { "fi": "0.33L", "en": "0.33L" }, "order": 1 },
+      "medium": { "id": "medium", "name": { "fi": "0.5L", "en": "0.5L" }, "order": 2 },
+      "large": { "id": "large", "name": { "fi": "1.5L", "en": "1.5L" }, "order": 3 }
+    },
+    "meal_templates": {
+      "standard_meal": {
+        "id": "standard_meal",
+        "description": { "fi": "Sisältää ranskalaiset ja juoman", "en": "Includes fries and a drink" },
+        "includes": {
+          "fries": true,
+          "free_drink": {
+            "name": { "fi": "Valitse juoma", "en": "Choose a drink" },
+            "size": "small",
+            "source_list": "standard_drinks_list",
+            "selection_type": "required",
+            "count": 1
+          }
+        }
+      }
+    },
+    "spices": [
+      { "id": "sp_pepper", "name": { "fi": "Mustapippuri", "en": "Black Pepper" }, "price": 0.00 },
+      { "id": "sp_oregano", "name": { "fi": "Oregano", "en": "Oregano" }, "price": 0.00 },
+      { "id": "sp_chili_flakes", "name": { "fi": "Chilihiutaleet", "en": "Chili Flakes" }, "price": 0.00 },
+      { "id": "sp_garlic", "name": { "fi": "Valkosipuli", "en": "Garlic" }, "price": 0.00 }
+    ],
+    "modifier_definitions": {
+      "extra_topping": {
+        "id": "mod_extra_topping",
+        "name": { "fi": "Lisätäyte", "en": "Extra Topping" },
+        "price_per_unit": 1.20,
+        "source_list": "pizza_toppings_list",
+        "type": "multi_select"
+      },
+      "gluten_free_base": {
+        "id": "mod_gluten_free",
+        "name": { "fi": "Gluteeniton pohja", "en": "Gluten-free base" },
+        "price": 2.50,
+        "type": "toggle",
+        "condition": "size==normal"
+      },
+      "extra_meat": {
+        "id": "mod_extra_meat",
+        "name": { "fi": "Tupla liha", "en": "Double Meat" },
+        "price": 3.50,
+        "type": "toggle"
+      }
+    },
+    "standard_drinks_list": [
+      "Cola", "Cola Zero", "Orange Soda", "Lemon-Lime Soda", "Sparkling Water"
+    ],
+    "pizza_toppings_list": [
+      { "id": "top_mozzarella", "name": { "fi": "Mozzarella", "en": "Mozzarella" } },
+      { "id": "top_feta", "name": { "fi": "Fetajuusto", "en": "Feta Cheese" } },
+      { "id": "top_blue_cheese", "name": { "fi": "Sinihomejuusto", "en": "Blue Cheese" } },
+      { "id": "top_ham", "name": { "fi": "Kinkku", "en": "Ham" } },
+      { "id": "top_salami", "name": { "fi": "Salami", "en": "Salami" } },
+      { "id": "top_pepperoni", "name": { "fi": "Pepperoni", "en": "Pepperoni" } },
+      { "id": "top_bacon", "name": { "fi": "Pekoni", "en": "Bacon" } },
+      { "id": "top_minced", "name": { "fi": "Jauheliha", "en": "Minced Beef" } },
+      { "id": "top_chicken", "name": { "fi": "Kana", "en": "Chicken" } },
+      { "id": "top_kebab", "name": { "fi": "Kebabliha", "en": "Kebab Meat" } },
+      { "id": "top_tuna", "name": { "fi": "Tonnikala", "en": "Tuna" } },
+      { "id": "top_shrimp", "name": { "fi": "Katkarapu", "en": "Shrimp" } },
+      { "id": "top_mushroom", "name": { "fi": "Herkkusieni", "en": "Mushroom" } },
+      { "id": "top_onion", "name": { "fi": "Sipuli", "en": "Onion" } },
+      { "id": "top_red_onion", "name": { "fi": "Punasipuli", "en": "Red Onion" } },
+      { "id": "top_bell_pepper", "name": { "fi": "Paprika", "en": "Bell Pepper" } },
+      { "id": "top_tomato", "name": { "fi": "Tomaatti", "en": "Tomato" } },
+      { "id": "top_olive", "name": { "fi": "Oliivi", "en": "Olive" } },
+      { "id": "top_pineapple", "name": { "fi": "Ananas", "en": "Pineapple" } },
+      { "id": "top_jalapeno", "name": { "fi": "Jalapeno", "en": "Jalapeno" } },
+      { "id": "top_capers", "name": { "fi": "Kapris", "en": "Capers" } },
+      { "id": "top_egg", "name": { "fi": "Kananmuna", "en": "Egg" } },
+      { "id": "top_sundried_tomato", "name": { "fi": "Aurinkokuivattu tomaatti", "en": "Sun-dried Tomato" } },
+      { "id": "top_arugula", "name": { "fi": "Rucola", "en": "Arugula" } }
+    ]
+  },
+  "categories": [
+    {
+      "category_id": "classic_pizzas",
+      "name": { "fi": "Klassikkopizzat", "en": "Classic Pizzas" },
+      "type": "sized_pizza",
+      "size_options": "pizza_sizes",
+      "logic_rules": {
+        "on_size_normal": "show_gluten_free_option",
+        "on_size_selected": ["show_extra_toppings", "show_spices"]
+      },
+      "modifier_refs": ["gluten_free_base", "extra_topping"],
+      "spice_options": "spices",
+      "items": [
+        {
+          "id": "pz_ragu",
+          "name": { "fi": "Ragù", "en": "Ragù" },
+          "contents": { "fi": "Jauheliha, Tomaattikastike, Oregano", "en": "Minced Beef, Tomato Sauce, Oregano" },
+          "base_prices": { "normal": 10.90, "calzone": 10.90, "pan": 13.90, "family": 18.50 }
+        },
+        {
+          "id": "pz_salami_funghi",
+          "name": { "fi": "Salami Funghi", "en": "Salami Funghi" },
+          "contents": { "fi": "Salami, Herkkusieni", "en": "Salami, Mushroom" },
+          "base_prices": { "normal": 11.40, "calzone": 11.40, "pan": 14.40, "family": 19.40 }
+        },
+        {
+          "id": "pz_tropicana",
+          "name": { "fi": "Tropicana", "en": "Tropicana" },
+          "contents": { "fi": "Kinkku, Ananas, Sinihomejuusto", "en": "Ham, Pineapple, Blue Cheese" },
+          "base_prices": { "normal": 11.90, "calzone": 11.90, "pan": 14.90, "family": 19.90 }
+        },
+        {
+          "id": "pz_mare",
+          "name": { "fi": "Mare Blu", "en": "Mare Blu" },
+          "contents": { "fi": "Tonnikala, Katkarapu, Simpukka, Sitruuna", "en": "Tuna, Shrimp, Mussels, Lemon" },
+          "base_prices": { "normal": 12.90, "calzone": 12.90, "pan": 15.90, "family": 21.50 }
+        },
+        {
+          "id": "pz_garlic_prawn",
+          "name": { "fi": "Valkosipulikatkarapu", "en": "Garlic Prawn" },
+          "contents": { "fi": "Katkarapu, Valkosipuli, Persilja", "en": "Shrimp, Garlic, Parsley" },
+          "base_prices": { "normal": 12.40, "calzone": 12.40, "pan": 15.40, "family": 20.90 }
+        },
+        {
+          "id": "pz_inferno",
+          "name": { "fi": "Inferno", "en": "Inferno" },
+          "contents": { "fi": "Pepperoni, Jalapeno, Ananas, Tacokastike", "en": "Pepperoni, Jalapeno, Pineapple, Taco Sauce" },
+          "base_prices": { "normal": 12.40, "calzone": 12.40, "pan": 15.40, "family": 20.90 },
+          "tags": ["spicy"]
+        },
+        {
+          "id": "pz_sunny_chicken",
+          "name": { "fi": "Aurinkokana", "en": "Sunny Chicken" },
+          "contents": { "fi": "Kana, Ananas, Sinihomejuusto", "en": "Chicken, Pineapple, Blue Cheese" },
+          "base_prices": { "normal": 11.90, "calzone": 11.90, "pan": 14.90, "family": 19.90 }
+        },
+        {
+          "id": "pz_four_cheese",
+          "name": { "fi": "Neljä juustoa", "en": "Four Cheese" },
+          "contents": { "fi": "Mozzarella, Fetajuusto, Sinihomejuusto, Cheddar", "en": "Mozzarella, Feta Cheese, Blue Cheese, Cheddar" },
+          "base_prices": { "normal": 12.90, "calzone": 12.90, "pan": 15.90, "family": 21.50 },
+          "tags": ["vegetarian"]
+        },
+        {
+          "id": "pz_butcher",
+          "name": { "fi": "Lihamestari", "en": "The Butcher" },
+          "contents": { "fi": "Salami, Kinkku, Pepperoni, Kebabliha, Pekoni", "en": "Salami, Ham, Pepperoni, Kebab Meat, Bacon" },
+          "base_prices": { "normal": 13.90, "calzone": 13.90, "pan": 16.90, "family": 22.90 }
+        },
+        {
+          "id": "pz_build_your_own",
+          "name": { "fi": "Kokoa itse", "en": "Build Your Own" },
+          "base_prices": { "normal": 12.50, "calzone": 12.50, "pan": 15.50, "family": 21.00 },
+          "special_logic": {
+            "type": "topping_selection",
+            "source_list": "pizza_toppings_list",
+            "free_count": 4,
+            "extra_price_per_unit": 1.20,
+            "description": { "fi": "4 täytettä kuuluu hintaan, lisätäytteet +1,20 €/kpl", "en": "4 toppings included, extra toppings +€1.20 each" }
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "signature_pizzas",
+      "name": { "fi": "Signature-pizzat", "en": "Signature Pizzas" },
+      "type": "sized_pizza",
+      "size_options": "signature_pizza_sizes",
+      "logic_rules": {
+        "on_size_selected": ["show_extra_toppings", "show_spices"]
+      },
+      "modifier_refs": ["extra_topping"],
+      "spice_options": "spices",
+      "items": [
+        {
+          "id": "sg_garden_feast",
+          "name": { "fi": "Puutarhajuhla", "en": "Garden Feast" },
+          "contents": { "fi": "Ananas, Herkkusieni, Paprika, Tomaatti, Sipuli, Oliivi, Fetajuusto, Salaatti, Kurkku", "en": "Pineapple, Mushroom, Bell Pepper, Tomato, Onion, Olive, Feta Cheese, Lettuce, Cucumber" },
+          "base_prices": { "normal": 15.90, "family": 24.50 },
+          "tags": ["vegetarian"]
+        },
+        {
+          "id": "sg_loaded",
+          "name": { "fi": "Täysosuma", "en": "Fully Loaded" },
+          "contents": { "fi": "Jauheliha, Salami, Kana, Kebabliha, Pekoni, Kananmuna, Sipuli, Fetajuusto, Tuplajuusto", "en": "Minced Beef, Salami, Chicken, Kebab Meat, Bacon, Egg, Onion, Feta Cheese, Double Cheese" },
+          "base_prices": { "normal": 16.90, "family": 25.90 }
+        },
+        {
+          "id": "sg_smokehouse",
+          "name": { "fi": "Savupirtti", "en": "Smokehouse" },
+          "contents": { "fi": "Pekoni, Kinkku, Salami, Herkkusieni, Ananas, Sinihomejuusto, Sipuli, Tuplajuusto", "en": "Bacon, Ham, Salami, Mushroom, Pineapple, Blue Cheese, Onion, Double Cheese" },
+          "base_prices": { "normal": 15.90, "family": 24.50 }
+        },
+        {
+          "id": "sg_kebab_royale",
+          "name": { "fi": "Kebab Royale", "en": "Kebab Royale" },
+          "contents": { "fi": "Kebabliha, Pepperoni, Ananas, Fetajuusto, Jalapeno", "en": "Kebab Meat, Pepperoni, Pineapple, Feta Cheese, Jalapeno" },
+          "base_prices": { "normal": 14.50, "family": 23.50 },
+          "tags": ["spicy"]
+        }
+      ]
+    },
+    {
+      "category_id": "veggie_pizzas",
+      "name": { "fi": "Kasvispizzat", "en": "Veggie Pizzas" },
+      "type": "sized_pizza",
+      "size_options": "pizza_sizes",
+      "logic_rules": {
+        "on_size_normal": "show_gluten_free_option",
+        "on_size_selected": ["show_extra_toppings", "show_spices"]
+      },
+      "modifier_refs": ["gluten_free_base", "extra_topping"],
+      "spice_options": "spices",
+      "items": [
+        {
+          "id": "vg_falafel_garden",
+          "name": { "fi": "Falafel-puutarha", "en": "Falafel Garden" },
+          "contents": { "fi": "Falafel, Tomaatti, Herkkusieni, Punasipuli, Kapris, Parsa", "en": "Falafel, Tomato, Mushroom, Red Onion, Capers, Asparagus" },
+          "base_prices": { "normal": 12.90, "calzone": 12.90, "pan": 15.50, "family": 20.90 },
+          "tags": ["vegetarian"]
+        },
+        {
+          "id": "vg_greek_isle",
+          "name": { "fi": "Kreikan saari", "en": "Greek Isle" },
+          "contents": { "fi": "Tomaatti, Punasipuli, Fetajuusto, Kapris, Parsa, Rucola", "en": "Tomato, Red Onion, Feta Cheese, Capers, Asparagus, Arugula" },
+          "base_prices": { "normal": 12.90, "calzone": 12.90, "pan": 15.50, "family": 20.90 },
+          "tags": ["vegetarian"]
+        },
+        {
+          "id": "vg_mediterraneo",
+          "name": { "fi": "Mediterraneo", "en": "Mediterraneo" },
+          "contents": { "fi": "Mozzarella, Musta oliivi, Punasipuli, Aurinkokuivattu tomaatti", "en": "Mozzarella, Black Olive, Red Onion, Sun-dried Tomato" },
+          "base_prices": { "normal": 13.40, "calzone": 13.40, "pan": 15.90, "family": 21.40 },
+          "tags": ["vegetarian"]
+        }
+      ]
+    },
+    {
+      "category_id": "grill_plates",
+      "name": { "fi": "Grillilautaset", "en": "Grill Plates" },
+      "type": "simple_with_modifier",
+      "modifier_refs": ["extra_meat"],
+      "items": [
+        { "id": "gp_kebab_fries", "name": { "fi": "Kebab ja ranskalaiset", "en": "Kebab & Fries" }, "contents": { "fi": "Kebabliha, Ranskalaiset, Salaatti, Kastikkeet", "en": "Kebab Meat, French Fries, Salad, Sauces" }, "price": 11.90 },
+        { "id": "gp_kebab_rice", "name": { "fi": "Kebab-riisilautanen", "en": "Kebab Rice Plate" }, "contents": { "fi": "Kebabliha, Riisi, Salaatti, Kastikkeet", "en": "Kebab Meat, Rice, Salad, Sauces" }, "price": 12.40 },
+        { "id": "gp_kebab_yogurt", "name": { "fi": "Jogurttikebab", "en": "Yogurt Kebab" }, "contents": { "fi": "Kebabliha, Jogurtti, Tomaattikastike, Leipäkuutiot, Salaatti", "en": "Kebab Meat, Yogurt, Tomato Sauce, Bread Cubes, Salad" }, "price": 12.90 },
+        { "id": "gp_chicken_rice", "name": { "fi": "Kana-riisilautanen", "en": "Chicken Rice Plate" }, "contents": { "fi": "Kanafilee, Riisi, Salaatti, Kastikkeet", "en": "Chicken Fillet, Rice, Salad, Sauces" }, "price": 12.40 },
+        { "id": "gp_combo", "name": { "fi": "Yhdistelmälautanen", "en": "Combo Plate" }, "contents": { "fi": "Kanafilee, Ranskalaiset, Riisi, Salaatti, Kastikkeet", "en": "Chicken Fillet, French Fries, Rice, Salad, Sauces" }, "price": 14.90 }
+      ]
+    },
+    {
+      "category_id": "wraps",
+      "name": { "fi": "Wrapit", "en": "Wraps" },
+      "type": "simple_with_modifier",
+      "modifier_refs": ["extra_meat"],
+      "items": [
+        { "id": "wr_kebab", "name": { "fi": "Kebabwrap", "en": "Kebab Wrap" }, "contents": { "fi": "Kebabliha, Salaatti, Kastikkeet", "en": "Kebab Meat, Salad, Sauces" }, "price": 11.90 },
+        { "id": "wr_chicken", "name": { "fi": "Kanawrap", "en": "Chicken Wrap" }, "contents": { "fi": "Kanafilee, Salaatti, Kastikkeet", "en": "Chicken Fillet, Salad, Sauces" }, "price": 12.40 },
+        { "id": "wr_feta", "name": { "fi": "Feta-kebabwrap", "en": "Feta Kebab Wrap" }, "contents": { "fi": "Kebabliha, Fetajuusto, Salaatti, Kastikkeet", "en": "Kebab Meat, Feta Cheese, Salad, Sauces" }, "price": 12.90 }
+      ]
+    },
+    {
+      "category_id": "falafel",
+      "name": { "fi": "Falafel", "en": "Falafel" },
+      "type": "simple",
+      "items": [
+        { "id": "fl_pita", "name": { "fi": "Falafelpita", "en": "Falafel Pita" }, "contents": { "fi": "Falafel, Pitaleipä, Salaatti, Kastikkeet", "en": "Falafel, Pita Bread, Salad, Sauces" }, "price": 10.90, "tags": ["vegetarian"] },
+        { "id": "fl_bowl", "name": { "fi": "Falafelkulho", "en": "Falafel Bowl" }, "contents": { "fi": "Falafel, Salaatti, Kastikkeet", "en": "Falafel, Salad, Sauces" }, "price": 11.40, "tags": ["vegetarian"] }
+      ]
+    },
+    {
+      "category_id": "salads",
+      "name": { "fi": "Salaatit", "en": "Salads" },
+      "type": "simple",
+      "items": [
+        { "id": "sl_chicken", "name": { "fi": "Grillikanasalaatti", "en": "Grilled Chicken Salad" }, "contents": { "fi": "Vihersalaatti, Grillattu kana, Kurkku, Kirsikkatomaatti, Currykastike", "en": "Green Salad, Grilled Chicken, Cucumber, Cherry Tomato, Curry Dressing" }, "price": 12.40 },
+        { "id": "sl_tuna", "name": { "fi": "Tonnikalasalaatti", "en": "Tuna Salad" }, "contents": { "fi": "Vihersalaatti, Tonnikala, Kurkku, Kirsikkatomaatti, Sitruunaöljy", "en": "Green Salad, Tuna, Cucumber, Cherry Tomato, Lemon Oil" }, "price": 12.40 },
+        { "id": "sl_shrimp", "name": { "fi": "Katkarapusalaatti", "en": "Shrimp Salad" }, "contents": { "fi": "Vihersalaatti, Katkarapu, Kurkku, Kirsikkatomaatti, Sitruunaöljy", "en": "Green Salad, Shrimp, Cucumber, Cherry Tomato, Lemon Oil" }, "price": 12.90 }
+      ]
+    },
+    {
+      "category_id": "burgers",
+      "name": { "fi": "Burgerit", "en": "Burgers" },
+      "type": "burger_with_meals",
+      "base_contents": {
+        "fi": "Kaikissa burgereissa: salaatti, tomaatti, suolakurkku ja talon burgerkastike",
+        "en": "Every burger comes with: lettuce, tomato, pickles and house burger sauce"
+      },
+      "meal_option": {
+        "name": { "fi": "Ateria", "en": "Meal" },
+        "description": { "fi": "Sisältää ranskalaiset ja juoman", "en": "Includes fries and a drink" },
+        "meal_template": "standard_meal"
+      },
+      "items": [
+        {
+          "id": "bg_classic",
+          "name": { "fi": "Klassikkoburger", "en": "Classic Burger" },
+          "contents": { "fi": "180 g naudanlihapihvi", "en": "180 g Beef Patty" },
+          "price": 11.50,
+          "meal_price": 14.90
+        },
+        {
+          "id": "bg_cheese",
+          "name": { "fi": "Juustoburger", "en": "Cheeseburger" },
+          "contents": { "fi": "180 g naudanlihapihvi, Cheddar", "en": "180 g Beef Patty, Cheddar" },
+          "price": 11.90,
+          "meal_price": 15.30
+        },
+        {
+          "id": "bg_bacon",
+          "name": { "fi": "Pekoniburger", "en": "Bacon Burger" },
+          "contents": { "fi": "180 g naudanlihapihvi, Cheddar, Rapea pekoni", "en": "180 g Beef Patty, Cheddar, Crispy Bacon" },
+          "price": 12.90,
+          "meal_price": 16.30
+        },
+        {
+          "id": "bg_jalapeno",
+          "name": { "fi": "Jalapenoburger", "en": "Jalapeno Burger" },
+          "contents": { "fi": "180 g naudanlihapihvi, Cheddar, Jalapeno, Chilimajoneesi", "en": "180 g Beef Patty, Cheddar, Jalapeno, Chili Mayo" },
+          "price": 12.90,
+          "meal_price": 16.30,
+          "tags": ["spicy"]
+        },
+        {
+          "id": "bg_chicken",
+          "name": { "fi": "Rapea kanaburger", "en": "Crispy Chicken Burger" },
+          "contents": { "fi": "Rapea kanafilee, Cheddar, Currymajoneesi", "en": "Crispy Chicken Fillet, Cheddar, Curry Mayo" },
+          "price": 10.90,
+          "meal_price": 14.30
+        },
+        {
+          "id": "bg_veggie",
+          "name": { "fi": "Kasvisburger", "en": "Veggie Burger" },
+          "contents": { "fi": "Kasvispihvi, Cheddar, Sipulirenkaat", "en": "Veggie Patty, Cheddar, Onion Rings" },
+          "price": 12.40,
+          "meal_price": 15.80,
+          "tags": ["vegetarian"]
+        },
+        {
+          "id": "bg_double_stack",
+          "name": { "fi": "Tuplatorni", "en": "Double Stack" },
+          "contents": { "fi": "2 x 180 g naudanlihapihvi, Tuplajuusto, Sipulirenkaat", "en": "2 x 180 g Beef Patty, Double Cheese, Onion Rings" },
+          "price": 16.90,
+          "meal_price": 20.30
+        }
+      ]
+    },
+    {
+      "category_id": "wings",
+      "name": { "fi": "Siivet", "en": "Wings" },
+      "type": "quantity_selection",
+      "meal_option": {
+        "name": { "fi": "Ateria", "en": "Meal" },
+        "description": { "fi": "Sisältää ranskalaiset ja juoman (0.33L)", "en": "Includes fries and a drink (0.33L)" },
+        "price_addition": 3.90
+      },
+      "items": [
+        {
+          "id": "wg_buffalo",
+          "name": { "fi": "Buffalo-siivet", "en": "Buffalo Wings" },
+          "contents": { "fi": "Selleri, Porkkana, Sinihomejuustodippi", "en": "Celery, Carrot, Blue Cheese Dip" },
+          "special_logic": {
+            "type": "quantity_selection",
+            "quantity_options": [
+              { "quantity": 8, "price": 10.90 },
+              { "quantity": 12, "price": 13.90 },
+              { "quantity": 20, "price": 19.90 },
+              { "quantity": 30, "price": 26.90 }
+            ]
+          },
+          "tags": ["spicy"]
+        }
+      ]
+    },
+    {
+      "category_id": "sides",
+      "name": { "fi": "Lisukkeet ja jaettavat", "en": "Sides & Sharing" },
+      "type": "simple",
+      "items": [
+        {
+          "id": "sd_nuggets",
+          "name": { "fi": "Kananuggetit", "en": "Chicken Nuggets" },
+          "contents": { "fi": "Ketsuppi, Talon dippi", "en": "Ketchup, House Dip" },
+          "special_logic": {
+            "type": "quantity_with_sides",
+            "quantity_options": [
+              { "quantity": 6, "price": 6.90 },
+              { "quantity": 9, "price": 8.90 },
+              { "quantity": 12, "price": 10.90 }
+            ],
+            "side_options": {
+              "description": { "fi": "Valitse lisuke (+4,50 €)", "en": "Choose a side (+€4.50)" },
+              "price_per_side": 4.50,
+              "sides": [
+                { "id": "french_fries", "name": { "fi": "Ranskalaiset", "en": "French Fries" } },
+                { "id": "potato_wedges", "name": { "fi": "Lohkoperunat", "en": "Potato Wedges" } },
+                { "id": "waffle_fries", "name": { "fi": "Vohveliperunat", "en": "Waffle Fries" } }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sd_sharing_platter",
+          "name": { "fi": "Jakolautanen", "en": "Sharing Platter" },
+          "contents": { "fi": "Jalapenopopperit, Mozzarellatikut, Sipulirenkaat, Vohveliperunat, Kasvistikut ja dipit", "en": "Jalapeno Poppers, Mozzarella Sticks, Onion Rings, Waffle Fries, Veggie Sticks and Dips" },
+          "special_logic": {
+            "type": "size_selection",
+            "size_options": [
+              {
+                "id": "regular",
+                "name": { "fi": "Normaali", "en": "Regular" },
+                "price": 14.90,
+                "description": { "fi": "", "en": "" }
+              },
+              {
+                "id": "large",
+                "name": { "fi": "Iso", "en": "Large" },
+                "price": 17.90,
+                "description": { "fi": "+ Kananuggetit", "en": "+ Chicken Nuggets" }
+              },
+              {
+                "id": "party",
+                "name": { "fi": "Juhla", "en": "Party" },
+                "price": 22.90,
+                "description": { "fi": "+ Kananuggetit ja siivet", "en": "+ Chicken Nuggets & Wings" }
+              }
+            ]
+          }
+        },
+        { "id": "sd_fries", "name": { "fi": "Ranskalaiset", "en": "French Fries" }, "contents": { "fi": "Ketsuppi ja talon dippi", "en": "Ketchup and house dip" }, "price": 5.90 },
+        { "id": "sd_onion_rings", "name": { "fi": "Sipulirenkaat (10 kpl)", "en": "Onion Rings (10 pcs)" }, "contents": { "fi": "Talon dippi", "en": "House dip" }, "price": 7.90, "tags": ["vegetarian"] },
+        { "id": "sd_mozzarella_sticks", "name": { "fi": "Mozzarellatikut (6 kpl)", "en": "Mozzarella Sticks (6 pcs)" }, "contents": { "fi": "Tomaattidippi", "en": "Tomato dip" }, "price": 8.90, "tags": ["vegetarian"] }
+      ]
+    },
+    {
+      "category_id": "drinks",
+      "name": { "fi": "Juomat", "en": "Drinks" },
+      "type": "sized_drink",
+      "size_options": "drink_sizes",
+      "items": [
+        { "id": "dr_cola", "name": { "fi": "Cola", "en": "Cola" }, "prices": { "small": 2.20, "medium": 3.20, "large": 4.90 } },
+        { "id": "dr_cola_zero", "name": { "fi": "Cola Zero", "en": "Cola Zero" }, "prices": { "small": 2.20, "medium": 3.20, "large": 4.90 } },
+        { "id": "dr_orange", "name": { "fi": "Appelsiinilimsa", "en": "Orange Soda" }, "prices": { "small": 2.20, "medium": 3.20, "large": 4.90 } },
+        { "id": "dr_lemon_lime", "name": { "fi": "Sitruuna-limettilimsa", "en": "Lemon-Lime Soda" }, "prices": { "medium": 3.20, "large": 4.90 } },
+        { "id": "dr_sparkling_water", "name": { "fi": "Kivennäisvesi", "en": "Sparkling Water" }, "prices": { "medium": 2.40, "large": 4.20 } }
+      ]
+    }
+  ]
+}

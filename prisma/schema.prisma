@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============ MENU STRUCTURE ============
+
+model Category {
+  id          String    @id @default(cuid())
+  categoryId  String    @unique
+  nameFi      String
+  nameEn      String
+  type        String
+  sortOrder   Int       @default(0)
+  isActive    Boolean   @default(true)
+  sizeOptions String?
+  modifierRefs String[]
+  mealOption  Json?
+  baseContents Json?
+  
+  items       MenuItem[]
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model MenuItem {
+  id          String    @id @default(cuid())
+  itemId      String    @unique
+  nameFi      String
+  nameEn      String
+  contentsFi  String?
+  contentsEn  String?
+  prices      Json
+  specialLogic Json?
+  tags        String[]
+  imageUrl    String?
+  isAvailable Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// ============ SHARED DATA ============
+
+model SharedData {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+// ============ ORDERS ============
+
+model Order {
+  id              String        @id @default(cuid())
+  orderNumber     Int           @unique @default(autoincrement())
+  
+  customerName    String
+  customerEmail   String?
+  customerPhone   String
+  
+  items           Json
+  
+  subtotal        Decimal       @db.Decimal(10, 2)
+  total           Decimal       @db.Decimal(10, 2)
+  
+  discountId      String?
+  discountName    String?
+  discountPercent Int?
+  discountAmount  Decimal?      @db.Decimal(10, 2)
+  
+  status          OrderStatus   @default(PENDING)
+  prepTime        Int?
+  acceptedAt      DateTime?
+  readyAt         DateTime?
+  completedAt     DateTime?
+  rejectedAt      DateTime?
+  rejectionReason String?
+  
+  isPreOrder      Boolean       @default(false)
+  preOrderDateTime DateTime?
+  
+  specialInstructions String?
+  language        String        @default("fi")
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+enum OrderStatus {
+  PENDING
+  SCHEDULED
+  ACCEPTED
+  READY
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+// ============ DISCOUNTS ============
+
+model Discount {
+  id              String    @id @default(cuid())
+  nameFi          String
+  nameEn          String
+  percentage      Int
+  startDate       DateTime
+  endDate         DateTime
+  isActive        Boolean   @default(true)
+  categoryIds     String[]  @default([])  // Empty = applies to all categories
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+// ============ AUTHENTICATION ============
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         UserRole
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum UserRole {
+  KITCHEN
+  ADMIN
+}
+
+// ============ SETTINGS ============
+
+model Settings {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
