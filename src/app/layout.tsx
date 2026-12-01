@@ -4,6 +4,7 @@ import { SessionProvider } from 'next-auth/react'
 import { ToastContainer } from '@/components/ui'
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/site'
 import { HtmlLangSync } from '@/components/ui/HtmlLangSync'
+import { SiteAnalytics } from "@/components/SiteAnalytics"
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -48,6 +49,7 @@ export default function RootLayout({
           {children}
           <ToastContainer />
         </SessionProvider>
+        <SiteAnalytics />
       </body>
     </html>
   )

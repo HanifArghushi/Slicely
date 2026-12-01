@@ -6,7 +6,7 @@ Slicely is a portfolio project. The restaurant, menu, prices and contact details
 
 ## Live demo
 
-Coming soon.
+**[slicely-food.vercel.app](https://slicely-food.vercel.app)**
 
 The public demo shows the customer side: browsing the menu, customising dishes, the cart and
 checkout. Demo data is reset daily, so please don't enter real personal details.
