@@ -6,6 +6,12 @@ datasource db {
   provider = "postgresql"
 }
 
+// SECURITY: every new model (table) needs Row-Level Security switched on in its migration:
+//   ALTER TABLE "<TableName>" ENABLE ROW LEVEL SECURITY;
+// Prisma does not add this. Without it, Supabase's Data API exposes the table to anyone with the
+// public anon key. The app is not affected by RLS (it connects as the table owner).
+// Background and troubleshooting: prisma/migrations/20261209120000_enable_row_level_security/
+
 // ============ MENU STRUCTURE ============
 
 model Category {
